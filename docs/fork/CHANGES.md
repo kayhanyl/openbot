@@ -37,11 +37,12 @@ rg -n "FORK:" src packages scripts
 | `src/main/index.ts` | Handler kaydı | IPC grubunu bağlamak |
 | `src/main/application-services.ts` | Depoyu yükle, `AgentService`'e `externalGuiMcp` ver, değişince oturumları yenile | Ayarın agent'a ulaşması |
 | `src/backend/agent-service.ts` | `externalGuiMcp` seçeneği, `externalGuiMcpChanged()` | Ayarı ThreadLifecycle'a geçirmek; açık oturumları yeniden yüklemek |
-| `src/backend/agent/thread-lifecycle.ts` | `externalGuiMcpServers` = agent'ın kullanıcı MCP sunucuları (ayar açıksa) | Prompt'a sunucu adlarını vermek |
+| `src/backend/agent/thread-lifecycle.ts` | `externalGuiMcpServers` = agent'ın kullanıcı MCP sunucuları (ayar açıksa), sağlayıcının gördüğü adla (Codex: `openbot_<ad>`, ACP: `sessionMcpServerName`) | Prompt'taki ad, araç listesindeki adla aynı olsun |
 | `src/backend/agent/external-gui-mcp.fork.ts` | Yeni: sunucu süzgeci ve istisna metni | Yerleşik (`openbot-*`, `openbot`, `openbot_browser`) ve kapalı sunucular hariç |
 | `src/backend/agent/developer-instructions.ts` | 4 Computer Use dalını `withExternalGuiMcp(...)` ile sarma | Ayar açıkken "başka masaüstü eklentisi kullanma" kuralına istisna |
 | `src/renderer/src/features/settings/ExternalGuiMcpSetting.fork.tsx` | Yeni: anahtar satırı | Ayarlar → Computer Use |
 | `src/renderer/src/features/settings/SettingsModal.tsx` | Satırı `ComputerUseSetup` altına ekleme | Ayarın görünmesi |
 | `src/renderer/src/preview/mock-openbot.ts` | `forkSettings` mock'u | Önizleme ve Storybook |
 | `packages/i18n/src/messages/{en,tr}/computerUse.ts`, `packages/i18n/untranslated.json` | 3 metin anahtarı; diğer diller İngilizce gösterir | Arayüz metni kuralı |
-| `scripts/fork-external-gui-mcp-e2e.ts` | Yeni: E2E; rapor `.openbot-build/fork-external-gui-mcp/report.json` | Kapalıyken upstream ile aynı, açıkken istisna var, ayar kalıcı |
+| `scripts/fork-external-gui-mcp-e2e.ts` | Yeni: E2E; rapor `.openbot-build/fork-external-gui-mcp/report.json` | Tüm sağlayıcı ve 4 dalda: boş liste prompt'u değiştirmez, açıkken istisna var; ayar dosyası kalıcı. "Kapalı = upstream" bayt eşitliği ayrıca upstream `main` çıktısıyla karşılaştırıldı (216 varyant) |
+| `scripts/fork-external-gui-mcp-service-e2e.ts` | Yeni: gerçek `AgentService` + sahte Codex CLI; rapor `.openbot-build/fork-external-gui-mcp-service/report.json` | Ayar → oturum yenileme → `thread/resume` prompt'u uçtan uca |

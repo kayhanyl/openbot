@@ -1459,7 +1459,13 @@ export class ThreadLifecycle {
       memoryReview: this.#memoryReview(),
       skillRevision: this.#skillRevision(),
       // FORK: allow user-added MCP servers for GUI work
-      externalGuiMcpServers: this.#externalGuiMcp() ? externalGuiMcpServerNames(mcpServers) : [],
+      externalGuiMcpServers: this.#externalGuiMcp()
+        ? externalGuiMcpServerNames(mcpServers, (config) =>
+            client.provider === "codex"
+              ? codexMcpServerKey(config)
+              : (client.sessionMcpServerName?.(config, agent.workspacePath) ?? providerMcpServerName(config.name)),
+          )
+        : [],
       memoryLimit: this.#memories.limit(),
       storedMemoryCount: this.#memories.listFor(agent.id).length,
       memoriesInTurns: memoryEnabled && client.turnContext === true,

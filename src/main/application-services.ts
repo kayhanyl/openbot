@@ -305,6 +305,8 @@ import {
   type ExternalLinkPreferenceStore,
 } from "./external-link-opener";
 import { feedbackFacts, feedbackSender } from "./feedback";
+// FORK: fork-only settings
+import { FORK_SETTINGS_FILE, forkSettingsStore } from "./fork-settings-store.fork";
 import { geminiLiveHost } from "./gemini-live-host";
 import { githubAppConfig } from "./github-connector-config";
 import { GitHubConnectorService } from "./github-connector-service";
@@ -355,6 +357,7 @@ import { IdleRestart } from "./idle-restart";
 import { loadIngressQueueKey } from "./ingress-queue-key";
 import { InstanceTransferService } from "./instance-transfer-service";
 import { InterfaceSizeService } from "./interface-size-service";
+import type { ForkSettingsControl } from "./ipc/fork-settings-handlers.fork";
 import { prepareToolRuntimeForTest } from "./ipc/mcp-server-handlers";
 import { LanguageService } from "./language-service";
 import { LibraryFoldersService } from "./library-folders-service";
@@ -871,6 +874,8 @@ export interface ApplicationServices {
   agentMemoryLimit: AgentMemoryLimitSetting;
   memoryReview: MemoryReviewPreferenceStore;
   skillLearning: SkillLearningPreferenceStore;
+  // FORK: fork-only settings
+  forkSettings: ForkSettingsControl;
   browsingMemory: BrowsingMemoryPreferenceStore;
   remoteChatContent: RemoteChatContentPreferenceStore;
   agentNotificationLevels: AgentNotificationLevelStore;
@@ -1874,6 +1879,8 @@ export async function createApplicationServices({
   );
   const sidebarPins = new SidebarPinStore(join(app.getPath("userData"), SIDEBAR_PINS_FILE));
   const skillLearning = new SkillLearningPreferenceStore(join(app.getPath("userData"), SKILL_LEARNING_PREFERENCE_FILE));
+  // FORK: fork-only settings
+  const forkSettingsPreference = forkSettingsStore(join(app.getPath("userData"), FORK_SETTINGS_FILE));
   const serverAudit = new ServerAuditStore(join(workspaceData, SERVER_AUDIT_FILE));
   const agentAccess = new AgentAccessStore(join(workspaceData, AGENT_ACCESS_FILE), {
     audit: (serverId, before, after, actor) =>
@@ -1977,6 +1984,8 @@ export async function createApplicationServices({
       sidebarPins.load(),
       memoryReview.load(),
       skillLearning.load(),
+      // FORK: fork-only settings
+      forkSettingsPreference.load(),
       serverAudit.load(),
       mcpServerOwners.load(),
       serverTimezone.load(),
@@ -2821,6 +2830,8 @@ export async function createApplicationServices({
     agentMemoryLimit: () => agentMemoryLimit.get().limit,
     memoryReviewInterval: () => memoryReview.get().interval,
     skillLearning: () => skillLearning.get().mode,
+    // FORK: allow user-added MCP servers for GUI work
+    externalGuiMcp: () => forkSettingsPreference.get().externalGuiMcp,
     userBrowsing: {
       pending: (agentId) => (browsingMemory.get().enabled ? userBrowsing.pending(agentId) : Effect.succeed([])),
       reviewed: (agentId, through) => userBrowsing.reviewed(agentId, through),
@@ -2876,6 +2887,16 @@ export async function createApplicationServices({
     skillRevision = mode === "automatic";
     service.skillRevisionChanged();
   });
+  // FORK: fork-only settings; reload agent sessions when the GUI MCP rule changes
+  const forkSettings: ForkSettingsControl = {
+    get: () => forkSettingsPreference.get(),
+    set: (settings) => {
+      const changed = forkSettingsPreference.get().externalGuiMcp !== settings.externalGuiMcp;
+      return forkSettingsPreference
+        .set(settings)
+        .pipe(Effect.tap(() => Effect.sync(() => (changed ? service.externalGuiMcpChanged() : undefined))));
+    },
+  };
   const agentMemoryLimitSetting = reloadingAgentMemoryLimit(agentMemoryLimit, service);
   promptCacheTtl.onChange(() => service.notifyProviderSettingsChanged());
   const cacheExpiryCompactionSetting = cacheExpiryCompactionControl(cacheExpiryCompaction);
@@ -5502,6 +5523,8 @@ export async function createApplicationServices({
     agentMemoryLimit: agentMemoryLimitSetting,
     memoryReview,
     skillLearning,
+    // FORK: fork-only settings
+    forkSettings,
     browsingMemory,
     remoteChatContent,
     agentNotificationLevels,

@@ -378,6 +378,8 @@ import {
   decodeEmailTemplateResult,
   decodeEmailThread,
 } from "./email-decoding";
+// FORK: fork-only settings decoder
+import { decodeForkSettings } from "./fork-settings-decoding.fork";
 import { decodeHostReleaseStatusFromMain } from "./host-release-decoding";
 import { decodeMacAutomationResults } from "./mac-automation-decoding";
 import {
@@ -1021,6 +1023,11 @@ const openbotApi: OpenBotDesktopApi = {
   }),
   macAutomation: bridgeGroup(IPC_ENDPOINTS.macAutomation, {
     request: decodeMacAutomationResults,
+  }),
+  // FORK: fork-only settings group
+  forkSettings: bridgeGroup(IPC_ENDPOINTS.forkSettings, {
+    get: decodeForkSettings,
+    set: decodeForkSettings,
   }),
   backgroundProcesses: bridgeGroup(IPC_ENDPOINTS.backgroundProcesses, {
     list: decodeBackgroundProcesses,

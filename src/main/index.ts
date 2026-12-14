@@ -106,6 +106,8 @@ import { registerIpcGroups } from "./ipc/define-ipc-group";
 import { dynamicIslandIpcHandlers } from "./ipc/dynamic-island-handlers";
 import { emailIpcHandlers } from "./ipc/email-handlers";
 import { eventsIpcHandlers } from "./ipc/events-handlers";
+// FORK: fork-only settings
+import { forkSettingsIpcHandlers } from "./ipc/fork-settings-handlers.fork";
 import { githubConnectorIpcHandlers } from "./ipc/github-connector-handlers";
 import { hostAdminIpcHandlers } from "./ipc/host-admin-handlers";
 import { hostedServerIpcHandlers } from "./ipc/hosted-server-handlers";
@@ -933,6 +935,8 @@ function registerIpcHandlers({
   agentTerminals,
   cuaDriver,
   computerUsePermissionHelp,
+  // FORK: fork-only settings
+  forkSettings,
   storageUsage,
   libraryFoldersService,
   dashboardService,
@@ -1017,6 +1021,8 @@ function registerIpcHandlers({
       permissionHelp: computerUsePermissionHelp,
     }),
     ...macAutomationIpcHandlers({ platform: process.platform }),
+    // FORK: fork-only settings
+    ...forkSettingsIpcHandlers(forkSettings),
     ...backgroundProcessIpcHandlers({
       platform: process.platform,
       agents: () => service.listAgents(),

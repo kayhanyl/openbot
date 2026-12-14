@@ -27,3 +27,21 @@ rg -n "FORK:" src packages scripts
 | --- | --- | --- |
 | `docs/fork/ARCHITECTURE.md` | Yeni: fork için tek sayfalık harita | Yön bulma |
 | `docs/fork/CHANGES.md` | Yeni: bu liste | Upstream birleştirmelerini kolay tutmak |
+| `packages/contracts/src/ipc-fork-settings.fork.ts` | Yeni: `ForkSettings` tipi ve denetimi | Fork ayarları için sözleşme |
+| `packages/contracts/src/ipc.ts` | `ipc-fork-settings.fork` dışa aktarımı | Tipin `@openbot/contracts/ipc` ile görünmesi |
+| `packages/contracts/src/ipc-endpoints.ts` | `forkSettings` IPC grubu (`get`, `set`) ve `IPC_GROUP_PATHS` girdisi | Ayarı arayüzden okuyup yazmak |
+| `src/preload/fork-settings-decoding.fork.ts` | Yeni: preload çözücüsü | Güven sınırı: ana süreçten gelen veri çözülür |
+| `src/preload/index.ts` | `forkSettings` için `bridgeGroup` | `window.openbot.forkSettings` |
+| `src/main/fork-settings-store.fork.ts` | Yeni: `openbot-fork-settings-v1.json` (userData) | Ayarı DB göçü olmadan saklamak |
+| `src/main/ipc/fork-settings-handlers.fork.ts` | Yeni: IPC handler'ları, girdi denetimi | Ayar get/set |
+| `src/main/index.ts` | Handler kaydı | IPC grubunu bağlamak |
+| `src/main/application-services.ts` | Depoyu yükle, `AgentService`'e `externalGuiMcp` ver, değişince oturumları yenile | Ayarın agent'a ulaşması |
+| `src/backend/agent-service.ts` | `externalGuiMcp` seçeneği, `externalGuiMcpChanged()` | Ayarı ThreadLifecycle'a geçirmek; açık oturumları yeniden yüklemek |
+| `src/backend/agent/thread-lifecycle.ts` | `externalGuiMcpServers` = agent'ın kullanıcı MCP sunucuları (ayar açıksa) | Prompt'a sunucu adlarını vermek |
+| `src/backend/agent/external-gui-mcp.fork.ts` | Yeni: sunucu süzgeci ve istisna metni | Yerleşik (`openbot-*`, `openbot`, `openbot_browser`) ve kapalı sunucular hariç |
+| `src/backend/agent/developer-instructions.ts` | 4 Computer Use dalını `withExternalGuiMcp(...)` ile sarma | Ayar açıkken "başka masaüstü eklentisi kullanma" kuralına istisna |
+| `src/renderer/src/features/settings/ExternalGuiMcpSetting.fork.tsx` | Yeni: anahtar satırı | Ayarlar → Computer Use |
+| `src/renderer/src/features/settings/SettingsModal.tsx` | Satırı `ComputerUseSetup` altına ekleme | Ayarın görünmesi |
+| `src/renderer/src/preview/mock-openbot.ts` | `forkSettings` mock'u | Önizleme ve Storybook |
+| `packages/i18n/src/messages/{en,tr}/computerUse.ts`, `packages/i18n/untranslated.json` | 3 metin anahtarı; diğer diller İngilizce gösterir | Arayüz metni kuralı |
+| `scripts/fork-external-gui-mcp-e2e.ts` | Yeni: E2E; rapor `.openbot-build/fork-external-gui-mcp/report.json` | Kapalıyken upstream ile aynı, açıkken istisna var, ayar kalıcı |

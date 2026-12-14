@@ -458,6 +458,8 @@ import type {
   ExternalLinkFallback,
   ExternalLinkPreference,
 } from "./ipc-external-links";
+// FORK: fork-only settings group
+import type { ForkSettings } from "./ipc-fork-settings.fork";
 import type { GitHubConnectorRepositories, GitHubConnectorStatus } from "./ipc-github-connector";
 import type { GithubSkillSource } from "./ipc-github-skills";
 import type { ApplyHermesImportInput, HermesImportPreview } from "./ipc-hermes-import";
@@ -1138,6 +1140,11 @@ export const IPC_ENDPOINTS = {
   },
   macAutomation: {
     request: request<readonly MacAutomationTarget[], MacAutomationResult[]>()("mac-automation:request"),
+  },
+  // FORK: fork-only settings group
+  forkSettings: {
+    get: request<undefined, ForkSettings>()("fork-settings:get"),
+    set: request<ForkSettings, ForkSettings>()("fork-settings:set"),
   },
   backgroundProcesses: {
     list: scopedQuery<BackgroundProcess[] | null, "required">()("background-processes:list"),
@@ -2423,6 +2430,8 @@ export const IPC_GROUP_PATHS = {
   agentDock: "agentDock",
   computerUse: "computerUse",
   macAutomation: "macAutomation",
+  // FORK: fork-only settings group
+  forkSettings: "forkSettings",
   backgroundProcesses: "backgroundProcesses",
   terminal: "terminal",
   skills: "skills",

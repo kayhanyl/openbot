@@ -608,6 +608,8 @@ export interface AgentServiceOptions {
   geminiLiveApiUrl?: string | undefined;
   reviewSkillsFull?: ((agentId: string) => Effect.Effect<boolean, unknown>) | undefined;
   skillLearning?: (() => SkillLearningMode) | undefined;
+  // FORK: allow user-added MCP servers for GUI work
+  externalGuiMcp?: (() => boolean) | undefined;
   userBrowsing?: Pick<UserBrowsingLog, "pending" | "reviewed" | "forgetAgent"> | undefined;
   skillLearner?: (() => SkillLearner) | undefined;
   routineFlowTools?: () => RoutineFlowTools;
@@ -1710,6 +1712,8 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       ...(options.sharedInstructions ? { sharedInstructions: options.sharedInstructions } : {}),
       memoryReview: () => this.#memoryReview.running(),
       skillRevision: () => options.skillLearning?.() === "automatic",
+      // FORK: allow user-added MCP servers for GUI work
+      externalGuiMcp: () => options.externalGuiMcp?.() === true,
       sectionTeammates: (agentId) => this.sectionTeammates(agentId),
       channelThread: (threadId) => this.channels.store.channelForThread(threadId) !== null,
       branchThread: (threadId) => this.#tasks.isBranchThread(threadId),
@@ -2803,6 +2807,11 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
   }
 
   skillRevisionChanged(): void {
+    for (const agent of this.#store.list()) this.#conversation.unloadAgentThreads(agent.id);
+  }
+
+  // FORK: allow user-added MCP servers for GUI work
+  externalGuiMcpChanged(): void {
     for (const agent of this.#store.list()) this.#conversation.unloadAgentThreads(agent.id);
   }
 

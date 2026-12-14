@@ -145,6 +145,7 @@ import {
   type ExternalLinkBrowsers,
   type ExternalLinkPreference,
   type FilePreview,
+  type ForkSettings,
   folderInside,
   type HostedSiteSummary,
   type HostStatus,
@@ -540,6 +541,8 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
   const grantedComputerUsePermissions = new Set<MacPermissionId>();
   let terminalSeq = 1;
   const terminalOutputListeners = new Set<(output: TerminalOutput) => void>();
+  // FORK: fork-only settings
+  let forkSettings: ForkSettings = { externalGuiMcp: false };
   let backgroundProcesses: BackgroundProcess[] = [
     {
       id: "48210:1",
@@ -1635,6 +1638,14 @@ export function createMockOpenBot(options: MockOpenBotOptions = {}): MockOpenBot
     },
     macAutomation: {
       request: async (targets) => targets.map((target) => ({ target, status: "granted" })),
+    },
+    // FORK: fork-only settings
+    forkSettings: {
+      get: async () => ({ ...forkSettings }),
+      set: async (settings) => {
+        forkSettings = { ...settings };
+        return { ...forkSettings };
+      },
     },
     backgroundProcesses: {
       list: async () => clone(backgroundProcesses),

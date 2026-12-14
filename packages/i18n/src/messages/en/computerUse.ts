@@ -43,4 +43,8 @@ export const messages = defineMessages("computerUse", {
   "computerUse.help.revealFailed": "The application could not be shown in Finder.",
   "computerUse.help.dragFailed": "The application could not be dragged.",
   "computerUse.highlight.working": "OpenBot is working in {title}",
+  "computerUse.fork.externalGuiMcp.title": "Allow my MCP servers for screen tasks",
+  "computerUse.fork.externalGuiMcp.description":
+    "Agents can also use the MCP servers you added, such as iPhone Mirroring tools, for work in apps. Off: only Computer Use.",
+  "computerUse.fork.externalGuiMcp.saveFailed": "The setting could not be saved.",
 });

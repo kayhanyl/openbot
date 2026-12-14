@@ -45,4 +45,8 @@ export const messages = {
   "computerUse.help.revealFailed": "Finder'da uygulama gösterilemedi.",
   "computerUse.help.dragFailed": "Uygulamayı sürükleme başarısız oldu.",
   "computerUse.highlight.working": "OpenBot şu anda {title} üzerinde çalışıyor",
+  "computerUse.fork.externalGuiMcp.title": "Ekran işleri için MCP sunucularıma izin ver",
+  "computerUse.fork.externalGuiMcp.description":
+    "Agent'lar uygulamalardaki işler için eklediğin MCP sunucularını da (ör. iPhone Yansıtma araçları) kullanabilir. Kapalı: sadece Computer Use.",
+  "computerUse.fork.externalGuiMcp.saveFailed": "Ayar kaydedilemedi.",
 } as const satisfies PartialTranslation<typeof source>;

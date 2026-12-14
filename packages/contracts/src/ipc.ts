@@ -67,6 +67,8 @@ export * from "./ipc-email";
 export * from "./ipc-endpoints";
 export * from "./ipc-events";
 export * from "./ipc-external-links";
+// FORK: fork-only settings (external GUI MCP servers)
+export * from "./ipc-fork-settings.fork";
 export * from "./ipc-github-connector";
 export * from "./ipc-github-skills";
 export * from "./ipc-hermes-import";

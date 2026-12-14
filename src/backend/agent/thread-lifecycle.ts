@@ -74,6 +74,8 @@ import {
   type SectionTeammates,
   type VaultContents,
 } from "./developer-instructions";
+// FORK: allow user-added MCP servers for GUI work
+import { externalGuiMcpServerNames } from "./external-gui-mcp.fork";
 import {
   appendRoutineDigest,
   hasEarlierChat,
@@ -238,6 +240,8 @@ export interface ThreadLifecycleOptions {
   sharedInstructions?: () => HostSharedInstructions;
   memoryReview?: () => boolean;
   skillRevision?: () => boolean;
+  // FORK: allow user-added MCP servers for GUI work
+  externalGuiMcp?: () => boolean;
   sectionTeammates?: (agentId: string) => SectionTeammates | null;
   channelThread?: (threadId: string) => boolean;
   branchThread?: (threadId: string) => boolean;
@@ -275,6 +279,8 @@ export class ThreadLifecycle {
   readonly #sharedInstructions: () => HostSharedInstructions;
   readonly #memoryReview: () => boolean;
   readonly #skillRevision: () => boolean;
+  // FORK: allow user-added MCP servers for GUI work
+  readonly #externalGuiMcp: () => boolean;
   readonly #sectionTeammates: (agentId: string) => SectionTeammates | null;
   readonly #channelThread: (threadId: string) => boolean;
   readonly #branchThread: (threadId: string) => boolean;
@@ -324,6 +330,8 @@ export class ThreadLifecycle {
     this.#sharedInstructions = options.sharedInstructions ?? (() => EMPTY_HOST_SHARED_INSTRUCTIONS);
     this.#memoryReview = options.memoryReview ?? (() => false);
     this.#skillRevision = options.skillRevision ?? (() => false);
+    // FORK: allow user-added MCP servers for GUI work
+    this.#externalGuiMcp = options.externalGuiMcp ?? (() => false);
     this.#sectionTeammates = options.sectionTeammates ?? (() => null);
     this.#channelThread = options.channelThread ?? (() => false);
     this.#branchThread = options.branchThread ?? (() => false);
@@ -1450,6 +1458,8 @@ export class ThreadLifecycle {
       sharedInstructions: this.#sharedInstructions(),
       memoryReview: this.#memoryReview(),
       skillRevision: this.#skillRevision(),
+      // FORK: allow user-added MCP servers for GUI work
+      externalGuiMcpServers: this.#externalGuiMcp() ? externalGuiMcpServerNames(mcpServers) : [],
       memoryLimit: this.#memories.limit(),
       storedMemoryCount: this.#memories.listFor(agent.id).length,
       memoriesInTurns: memoryEnabled && client.turnContext === true,

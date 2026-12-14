@@ -2,3 +2,5 @@
 *.ico binary
 patches/*.patch -whitespace
 vendor/remote-desktop/patches/*.patch -whitespace
+
+/docs/fork/CHANGES.md merge=union

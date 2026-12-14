@@ -28,3 +28,4 @@ rg -n "FORK:" src packages scripts
 | `docs/fork/ARCHITECTURE.md` | Yeni: fork için tek sayfalık harita | Yön bulma |
 | `docs/fork/CHANGES.md` | Yeni: bu liste | Upstream birleştirmelerini kolay tutmak |
 | `scripts/dev-services.ts` | `OPENBOT_DEV_READY_TIMEOUT_MS` ile Auth API bekleme süresi (varsayılan 30000) | KIOXIA diskte ilk açılış ~60 sn sürüyor; `bun run dev` zaman aşımına düşüyordu |
+| `.gitattributes` | `docs/fork/CHANGES.md merge=union` | Dallar bu listeye satır ekleyince birleştirme çakışmasın |

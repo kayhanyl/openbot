@@ -88,7 +88,21 @@ Kayıt: `BUILT_IN_PROVIDER_DRIVERS`, `src/backend/provider-drivers.ts`. ID liste
 
 ## Komutlar
 
-Node 26 (`/opt/homebrew/bin` PATH'te önce olsun) ve Bun 1.4.x.
+Node 24+ ve **tam olarak Bun 1.4.2** (`bun run dev` başka sürümü reddeder). Bu Mac'te Homebrew bun 1.4.3;
+1.4.2 ayrı klasörde: `~/.local/bun-1.4.2/bun-darwin-aarch64/bun`. Her komuttan önce:
+
+```bash
+export PATH=$HOME/.local/bun-1.4.2/bun-darwin-aarch64:/opt/homebrew/bin:$PATH
+```
+
+Geliştirme modu bu Mac'te (port 3100'ü başka proje tutabilir; KIOXIA'da Auth API ilk açılışı ~60 sn):
+
+```bash
+OPENBOT_API_PORT=3110 OPENBOT_DEV_READY_TIMEOUT_MS=180000 bun run dev
+```
+
+`OPENBOT_DEV_READY_TIMEOUT_MS` fork değişikliği (`feature/dev-ready-timeout`). `bun run dev:stop` süreci
+doğrulayamazsa supervisor PID'ine SIGTERM gönder (`bun run dev:status` gösterir).
 
 | İş | Komut |
 | --- | --- |

@@ -46,3 +46,4 @@ rg -n "FORK:" src packages scripts
 | `packages/i18n/src/messages/{en,tr}/computerUse.ts`, `packages/i18n/untranslated.json` | 3 metin anahtarı; diğer diller İngilizce gösterir | Arayüz metni kuralı |
 | `scripts/fork-external-gui-mcp-e2e.ts` | Yeni: E2E; rapor `.openbot-build/fork-external-gui-mcp/report.json` | Tüm sağlayıcı ve 4 dalda: boş liste prompt'u değiştirmez, açıkken istisna var; ayar dosyası kalıcı. "Kapalı = upstream" bayt eşitliği ayrıca upstream `main` çıktısıyla karşılaştırıldı (216 varyant) |
 | `scripts/fork-external-gui-mcp-service-e2e.ts` | Yeni: gerçek `AgentService` + sahte Codex CLI; rapor `.openbot-build/fork-external-gui-mcp-service/report.json` | Ayar → oturum yenileme → `thread/resume` prompt'u uçtan uca |
+| `.gitattributes` | `docs/fork/CHANGES.md merge=union` | Dallar bu listeye satır ekleyince birleştirme çakışmasın |

@@ -660,10 +660,17 @@ function isPrivateIpv4(address: string): boolean {
   );
 }
 
+// FORK: OPENBOT_DEV_READY_TIMEOUT_MS sets the Auth API start deadline
+function developmentReadyTimeoutMs(): number {
+  const value = Number(process.env.OPENBOT_DEV_READY_TIMEOUT_MS);
+  return Number.isInteger(value) && value > 0 ? value : 30_000;
+}
+
 async function waitForDevelopmentApi(portValue: string | undefined, child: ChildProcess): Promise<void> {
   const port = readPort(portValue);
   if (!port) throw new Error("The development API port is missing.");
-  const deadline = Date.now() + 30_000;
+  // FORK: slow disks need more than 30 s for the first Auth API start
+  const deadline = Date.now() + developmentReadyTimeoutMs();
   while (Date.now() < deadline) {
     if (child.exitCode !== null) throw new Error("The development Auth API stopped before it became ready.");
     try {
